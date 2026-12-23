@@ -42,7 +42,9 @@ The viewer gives every section exactly one status before anything is drawn:
 | References that lead nowhere, or a failed request | That the content could not be loaded |
 | No such section | Not documented |
 
-Only the second row is a negative finding, because only there did someone say so.
+The last row has one exception. Core sections such as allergies and medication always appear, but the detailed list leaves out optional ones, such as pregnancy, when the document doesn’t contain them. That keeps the page readable, at the price that a reader has to know which sections are optional.
+
+Only the second row of the table is a negative finding, because only there did someone say so.
 
 A failed request belongs in this table too. If the app isn’t allowed to read allergies from the server, it gets no allergies back. Treating that as an empty list would turn a permission problem into a clinical statement.
 

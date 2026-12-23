@@ -87,7 +87,7 @@ section.wrap, .wrap > section { margin-top: 5rem; }
 .project-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 2.5rem 3rem; margin-top: 2rem; }
 .project-list h3 + p { margin-top: 0.5rem; }
 .with-image { grid-column: 1 / -1; display: grid; gap: 1.5rem 3rem; align-items: center; }
-.with-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+.with-image img { width: 100%; border: 1px solid var(--line); }
 .stack { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); }
 .links { display: flex; gap: 1.5rem; margin-top: 0.75rem; }
 @media (min-width: 50rem) {

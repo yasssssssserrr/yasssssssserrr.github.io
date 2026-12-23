@@ -22,7 +22,7 @@ export const healthData: Project[] = [
       "Helps clinicians notice chronic kidney disease. A CDS Hooks service stages it by the KDIGO 2024 rules and checks metformin and NSAID orders; a SMART on FHIR app shows the heat map and the eGFR trend.",
     stack: "Java, Spring Boot, HAPI FHIR, React, TypeScript",
     demo: "https://ckd-monitor.amplify.app",
-    image: { src: ckdMonitor, alt: "A CDS Hooks card in a test health record: CKD G4 A2, very high risk, with a button to refer to nephrology" },
+    image: { src: ckdMonitor, alt: "A CDS Hooks card for a synthetic patient: CKD G4 A2, very high risk, with a button to refer to nephrology" },
   },
   {
     repo: "kodier-check",
@@ -60,7 +60,7 @@ export const healthData: Project[] = [
   {
     repo: "fhir-terminology-service",
     title: "FHIR Terminology Service",
-    summary: "A FHIR R4 terminology server with $expand, $validate-code, $lookup and $translate for LOINC, ICD-10-GM and SNOMED CT.",
+    summary: "A FHIR R4 terminology server with $expand, $validate-code, $lookup and $translate for LOINC and ICD-10-GM samples and licensed SNOMED CT releases.",
     stack: "Java, Spring Boot, HAPI FHIR",
   },
   {

@@ -1,6 +1,6 @@
 ---
 title: Can a heat map beat a simple distance map?
-description: I tested explanations of a CT segmentation model against a map that never looks at the model. The simple map was hard to beat.
+description: I tested explanations of a CT segmentation model against a map that knows only where the organ is. The simple map was hard to beat.
 date: 2026-12-23
 category: Medical imaging
 tags: [Explainable AI, CT, Evaluation]
@@ -9,7 +9,7 @@ featured: true
 
 Heat maps are a common way to show what a medical imaging model “looks at”. For a model that outlines organs in CT scans, they tend to light up around the organ. That looks convincing, but a map that lights up around the organ for every model would look just as convincing.
 
-So for [Veriscope](https://github.com/yasssssssserrr/xai-toolbox-ts) I compared the heat maps with something much simpler: a map of the distance to the organ. It knows where the organ is and nothing about how the model works.
+So for [Veriscope](https://github.com/yasssssssserrr/xai-toolbox-ts) I compared the heat maps with something much simpler: a map of the distance to the organ. It uses the outline the model predicted, but nothing about how the model got there.
 
 ## The test
 
@@ -25,15 +25,15 @@ A method counts as better or worse than the distance map only if the 95 % interv
 
 ## The result
 
-On ROAD, no method beat the distance map on average, for either organ. LayerCAM came closest. On the pancreas it was level with it (0.930 against 0.931, and better in 10 of 18 cases). On the liver it won in only 2 of 18. Deletion also favoured the distance map.
+On ROAD, no method beat the distance map on average, for either organ. LayerCAM came closest on the pancreas, where it was level with it (0.930 against 0.931, and better in 10 of 18 cases). On the liver it won in only 2 of 18. Deletion also leaned towards the distance map: no method was clearly better on the liver, and only occlusion was not clearly worse.
 
 Insertion told a different story. There, Integrated Gradients and Expected Gradients beat the distance map in 16 to 18 of 18 cases.
 
-![Scorecard comparing six explanation methods with the distance map on ROAD, deletion and insertion for liver and pancreas](./img/scorecard.png)
+![Scorecard for the liver, 18 cases. On ROAD all six methods are worse than the distance map. On deletion five are worse and occlusion shows no clear difference. On insertion Integrated Gradients and Expected Gradients are better, Grad-CAM and HiResCAM worse, LayerCAM and occlusion not clearly different.](./img/scorecard.png)
 
 ## What I take from it
 
-**A baseline changes the question.** Without the distance map, LayerCAM’s 0.930 looks like a strong score. With it, we know that a map which never looks at the model scores the same.
+**A baseline changes the question.** Without the distance map, LayerCAM’s 0.930 looks like a strong score. With it, we know that a map using only the organ’s outline scores the same.
 
 **One test isn’t enough.** Had I run only insertion, I would have recommended the gradient methods. Had I run only ROAD, I would have dismissed them.
 

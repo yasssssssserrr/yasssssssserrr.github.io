@@ -38,4 +38,4 @@ A push to `main` builds, checks and deploys the site to GitHub Pages.
 
 ## Licence
 
-Code: MIT. Articles and images: all rights reserved.
+Code: MIT. Articles: all rights reserved. Third-party material shown in screenshots keeps its own terms.
