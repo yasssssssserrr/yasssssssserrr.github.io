@@ -35,18 +35,22 @@ const nav = [
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header wrap">
+    <header class="site-header">
+      <div class="wrap">
       <a class="site-name" href="/">Yasser Ibourk</a>
       <nav aria-label="Main">
         {nav.map(([href, label]) => (
           <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>{label}</a>
         ))}
       </nav>
+      </div>
     </header>
     <main id="main"><slot /></main>
-    <footer class="site-footer wrap">
+    <footer class="site-footer">
+      <div class="wrap">
       <p>© {new Date().getFullYear()} Yasser Ibourk</p>
       <p><a href="https://github.com/yasssssssserrr">GitHub</a><a href="/rss.xml">RSS</a></p>
+      </div>
     </footer>
   </body>
 </html>

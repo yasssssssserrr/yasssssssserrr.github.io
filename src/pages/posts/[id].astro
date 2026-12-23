@@ -4,11 +4,15 @@ import Base from "../../layouts/Base.astro";
 import { formatDate, getPosts, slug } from "../../data/posts";
 
 export async function getStaticPaths() {
-  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+  return (await getPosts()).map((post, i, posts) => ({
+    params: { id: post.id },
+    props: { post, next: posts[(i + 1) % posts.length] },
+  }));
 }
-const { post } = Astro.props;
+const { post, next } = Astro.props;
 const { title, description, date, category, tags } = post.data;
-const { Content } = await render(post);
+const { Content, headings } = await render(post);
+const sections = headings.filter((heading) => heading.depth === 2);
 ---
 <Base title={title} description={description} type="article">
   <article class="wrap">
@@ -20,9 +24,23 @@ const { Content } = await render(post);
         <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
       </p>
     </header>
-    <div class="prose"><Content /></div>
+    <div class="article-body">
+      <div class="prose"><Content /></div>
+      {sections.length > 0 && (
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">On this page</p>
+          <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
+        </nav>
+      )}
+    </div>
     <ul class="tags" aria-label="Tags">
       {tags.map((tag) => <li><a href={`/tags/${slug(tag)}/`}>{tag}</a></li>)}
     </ul>
+    {next.id !== post.id && (
+      <a class="next" href={`/posts/${next.id}/`}>
+        <span>Next article</span>
+        <strong>{next.data.title}</strong>
+      </a>
+    )}
   </article>
 </Base>
