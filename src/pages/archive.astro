@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts, slug } from "../data/posts";
+
+const posts = await getPosts();
+const years = [...new Set(posts.map((post) => post.data.date.getUTCFullYear()))];
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].toSorted();
+---
+<Base title="Articles" description="All articles by Yasser Ibourk on health data standards and medical imaging">
+  <div class="wrap">
+    <header class="page-head"><h1>Articles</h1></header>
+    {years.map((year) => (
+      <section>
+        <h2>{year}</h2>
+        <PostList posts={posts.filter((post) => post.data.date.getUTCFullYear() === year)} />
+      </section>
+    ))}
+    <section>
+      <h2>Tags</h2>
+      <ul class="tags">{tags.map((tag) => <li><a href={`/tags/${slug(tag)}/`}>{tag}</a></li>)}</ul>
+    </section>
+  </div>
+</Base>

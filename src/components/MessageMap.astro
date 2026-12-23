@@ -1,0 +1,27 @@
+---
+// A real line from the synthetic feed of hl7v2-fhir-omop-pipeline (data/sued/hl7v2/messages.hl7).
+const parts = [
+  { text: "OBX|6|NM|" },
+  { text: "NA^Natrium^L", pad: "a", field: "code", value: "LOINC 2947-0, local code kept" },
+  { text: "||" },
+  { text: "140.8", pad: "b", field: "valueQuantity.value", value: "140.8" },
+  { text: "|" },
+  { text: "mmol/l", pad: "c", field: "valueQuantity.code", value: "mmol/L" },
+  { text: "|||||" },
+  { text: "F", pad: "d", field: "status", value: "final" },
+  { text: "|||" },
+  { text: "20220218040235", pad: "e", field: "effectiveDateTime", value: "2022-02-18T03:02:35Z" },
+];
+---
+<figure class="message">
+  <p class="obx">{parts.map(({ text, pad }) => (pad ? <mark class={`pad-${pad}`}>{text}</mark> : <span>{text}</span>))}</p>
+  <dl>
+    {parts.filter((part) => part.pad).map(({ pad, field, value }) => (
+      <div class={`pad-${pad}`}><dt>{field}</dt><dd>{value}</dd></div>
+    ))}
+  </dl>
+  <figcaption>
+    A synthetic sodium result as a hospital sends it, and as FHIR stores it.{" "}
+    <a href="/posts/two-hospitals-one-lab-table/">How one becomes the other</a>
+  </figcaption>
+</figure>

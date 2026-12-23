@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, slug } from "../data/posts";
+
+interface Props {
+  posts: CollectionEntry<"posts">[];
+}
+const { posts } = Astro.props;
+---
+<ul class="post-list">
+  {posts.map(({ id, data }) => (
+    <li class={`pad-${slug(data.category)}`}>
+      <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
+      <p>{data.description}</p>
+      <p class="meta">
+        <a href={`/categories/${slug(data.category)}/`}>{data.category}</a>
+        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+      </p>
+    </li>
+  ))}
+</ul>

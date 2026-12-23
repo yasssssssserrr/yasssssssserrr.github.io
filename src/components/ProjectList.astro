@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+
+interface Props {
+  projects: Project[];
+}
+const { projects } = Astro.props;
+---
+<ul class="project-list">
+  {projects.map(({ repo, title, summary, stack, demo, image }) => (
+    <li class:list={{ "with-image": image }}>
+      {image && <Image src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(min-width: 50rem) 34rem, 92vw" />}
+      <div>
+        <h3>{title}</h3>
+        <p>{summary}</p>
+        <p class="stack">{stack}</p>
+        <p class="links">
+          {demo && <a href={demo} aria-label={`Live demo of ${title}`}>Live demo</a>}
+          <a href={`https://github.com/yasssssssserrr/${repo}`} aria-label={`Source code of ${title}`}>Source code</a>
+        </p>
+      </div>
+    </li>
+  ))}
+</ul>
