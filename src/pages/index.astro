@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import Banner from "../components/Banner.astro";
 import MessageMap from "../components/MessageMap.astro";
 import PostList from "../components/PostList.astro";
 import ProjectList from "../components/ProjectList.astro";
@@ -9,26 +10,32 @@ import { healthData } from "../data/projects";
 const featured = (await getPosts()).filter((post) => post.data.featured);
 ---
 <Base description="Yasser Ibourk builds software that moves clinical data between hospital systems, and writes about what goes wrong on the way.">
-  <section class="hero">
-    <div class="wrap">
+  <div class="wrap">
+    <header class="page-head home">
       <h1>Yasser Ibourk</h1>
       <p class="lede">
         I build software that moves clinical data between hospital systems without changing what it means. I study Medical
         Computer Science in Lübeck.
       </p>
       <p class="actions">
-        <a class="button primary" href="#articles">Read the articles</a>
-        <a class="button" href="https://github.com/yasssssssserrr">See my GitHub</a>
+        <a class="button" href="#articles">Read the articles</a>
+        <a class="button outline" href="https://github.com/yasssssssserrr">See my GitHub</a>
       </p>
-      <MessageMap />
-    </div>
-  </section>
-  <section id="articles" class="wrap">
-    <div class="section-head"><h2>Articles</h2><a href="/archive/">All articles</a></div>
-    <PostList posts={featured} tiles />
-  </section>
-  <section class="wrap">
-    <div class="section-head"><h2>Projects</h2><a href="/projects/">All projects</a></div>
-    <ProjectList projects={healthData.filter((project) => project.image)} />
-  </section>
+    </header>
+    <MessageMap />
+    <section id="articles" class="split">
+      <h2>Articles</h2>
+      <PostList posts={featured} />
+    </section>
+    <section class="split">
+      <h2>Projects</h2>
+      <ProjectList projects={healthData.filter((project) => project.image)} />
+    </section>
+  </div>
+  <Banner
+    title="More health data and imaging projects"
+    text="FHIR services, HL7 v2 feeds, ultrasound reconstruction and tests for explainable AI, with source code and live demos."
+    href="/projects/"
+    label="See all projects"
+  />
 </Base>

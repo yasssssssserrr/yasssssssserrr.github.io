@@ -4,6 +4,7 @@ description: I tested explanations of a CT segmentation model against a map that
 date: 2026-12-23
 category: Medical imaging
 tags: [Explainable AI, CT, Evaluation]
+project: xai-toolbox-ts
 featured: true
 ---
 

@@ -1,0 +1,27 @@
+---
+interface Props {
+  title: string;
+  text: string;
+  href: string;
+  label: string;
+}
+const { title, text, href, label } = Astro.props;
+const pads = ["a", "b", "c", "d", "e"];
+---
+<section class="wrap">
+  <div class="panel banner">
+    <div>
+      <h2>{title}</h2>
+      <p>{text}</p>
+      <a class="button" href={href}>{label}</a>
+    </div>
+    {/* A urine test strip: the colours are the ones that mark the message fields on the home page */}
+    <svg viewBox="0 0 320 240" aria-hidden="true">
+      <rect class="strip-outline" x="-150" y="-29" width="300" height="58" rx="14" transform="translate(172 96) rotate(24)" />
+      <g transform="translate(160 128) rotate(-18)">
+        <rect class="strip" x="-150" y="-32" width="300" height="64" rx="16" />
+        {pads.map((pad, i) => <rect style={`fill: var(--pad-${pad})`} x={-134 + i * 46} y="-18" width="36" height="36" rx="6" />)}
+      </g>
+    </svg>
+  </div>
+</section>

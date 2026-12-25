@@ -14,9 +14,15 @@ const { name, posts } = Astro.props;
 ---
 <Base title={name} description={`Articles about ${name} by Yasser Ibourk`}>
   <div class="wrap">
-    <header class="page-head"><h1>{name}</h1></header>
-    <h2 class="visually-hidden">Articles</h2>
-    <PostList posts={posts} />
-    <p><a href="/archive/">All articles</a></p>
+    <header class="page-head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/archive/">Articles</a></li></ol>
+      </nav>
+      <h1>{name}</h1>
+    </header>
+    <section class="split">
+      <h2>Articles</h2>
+      <PostList posts={posts} />
+    </section>
   </div>
 </Base>

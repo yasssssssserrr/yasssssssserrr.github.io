@@ -1,7 +1,9 @@
 ---
 import { render } from "astro:content";
+import Banner from "../../components/Banner.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate, getPosts, slug } from "../../data/posts";
+import { healthData, imaging } from "../../data/projects";
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post, i, posts) => ({
@@ -11,36 +13,41 @@ export async function getStaticPaths() {
 }
 const { post, next } = Astro.props;
 const { title, description, date, category, tags } = post.data;
-const { Content, headings } = await render(post);
-const sections = headings.filter((heading) => heading.depth === 2);
+const { Content } = await render(post);
+const project = [...healthData, ...imaging].find(({ repo }) => repo === post.data.project);
+if (post.data.project && !project) throw new Error(`${post.id}: unknown project "${post.data.project}"`);
+const topics = [[`/categories/${slug(category)}/`, category], ...tags.map((tag) => [`/tags/${slug(tag)}/`, tag])];
 ---
 <Base title={title} description={description} type="article">
   <article class="wrap">
     <header class="page-head">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="/">Home</a></li><li><a href="/archive/">Articles</a></li></ol>
+      </nav>
       <h1>{title}</h1>
-      <p class="lede">{description}</p>
-      <p class="meta">
-        <a href={`/categories/${slug(category)}/`}>{category}</a>
-        <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+      <p class="byline">
+        <a href="/about/">Yasser Ibourk</a> · {category} · <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
       </p>
-    </header>
-    <div class="article-body">
-      <div class="prose"><Content /></div>
-      {sections.length > 0 && (
-        <nav class="toc" aria-labelledby="toc-title">
-          <p id="toc-title">On this page</p>
-          <ul>{sections.map((section) => <li><a href={`#${section.slug}`}>{section.text}</a></li>)}</ul>
-        </nav>
+      {project && (
+        <p class="actions">
+          {project.demo && <a class="button" href={project.demo}>Try the live demo</a>}
+          <a class="button" href={`https://github.com/yasssssssserrr/${project.repo}`}>View the code</a>
+        </p>
       )}
-    </div>
-    <ul class="tags" aria-label="Tags">
-      {tags.map((tag) => <li><a href={`/tags/${slug(tag)}/`}>{tag}</a></li>)}
-    </ul>
-    {next.id !== post.id && (
-      <a class="next" href={`/posts/${next.id}/`}>
-        <span>Next article</span>
-        <strong>{next.data.title}</strong>
-      </a>
-    )}
+    </header>
+    <section class="split">
+      <h2>In short</h2>
+      <p class="lede">{description}</p>
+    </section>
+    <div class="prose"><Content /></div>
+    <section class="split">
+      <h2>Topics</h2>
+      <ul class="cards small">
+        {topics.map(([href, name]) => <li class="card arrow"><a href={href}>{name}</a></li>)}
+      </ul>
+    </section>
   </article>
+  {next.id !== post.id && (
+    <Banner title={next.data.title} text={next.data.description} href={`/posts/${next.id}/`} label="Read the next article" />
+  )}
 </Base>

@@ -15,6 +15,7 @@ description: One sentence for lists, search results and RSS.
 date: 2026-12-23
 category: Health data        # or: Medical imaging
 tags: [FHIR, Data quality]
+project: ch-ips-viewer       # optional: adds demo and code buttons for this project
 featured: true               # optional: also show it on the home page
 ---
 

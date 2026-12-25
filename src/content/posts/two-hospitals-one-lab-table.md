@@ -4,6 +4,7 @@ description: What it takes to bring lab results from two hospitals into one rese
 date: 2026-12-23
 category: Health data
 tags: [HL7 v2, FHIR, OMOP, Data quality]
+project: hl7v2-fhir-omop-pipeline
 featured: true
 ---
 

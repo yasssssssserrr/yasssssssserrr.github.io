@@ -4,6 +4,7 @@ description: How a patient summary viewer can keep missing data from looking lik
 date: 2026-12-23
 category: Health data
 tags: [FHIR, Patient safety, SMART on FHIR]
+project: ch-ips-viewer
 featured: true
 ---
 

@@ -10,6 +10,8 @@ const posts = defineCollection({
     date: z.coerce.date(),
     category: z.enum(["Health data", "Medical imaging"]),
     tags: z.array(z.string()).min(1),
+    /** Repository name from src/data/projects.ts: adds demo and code buttons */
+    project: z.string().optional(),
     featured: z.boolean().default(false),
   }),
 });

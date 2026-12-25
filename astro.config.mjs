@@ -7,10 +7,10 @@ export default defineConfig({
   // Downloaded at build time and served from this site: visitors make no third-party requests.
   fonts: [
     {
-      provider: fontProviders.fontsource(),
-      name: "Schibsted Grotesk",
+      provider: fontProviders.google(),
+      name: "Google Sans Flex",
       cssVariable: "--font-sans",
-      weights: ["400 900"],
+      weights: ["400 500"],
       styles: ["normal"],
       subsets: ["latin"],
       fallbacks: ["system-ui", "sans-serif"],

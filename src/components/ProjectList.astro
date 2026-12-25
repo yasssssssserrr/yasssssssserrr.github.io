@@ -7,10 +7,10 @@ interface Props {
 }
 const { projects } = Astro.props;
 ---
-<ul class="project-list">
+<ul class="cards projects">
   {projects.map(({ repo, title, summary, stack, demo, image }) => (
-    <li class:list={{ "with-image": image }}>
-      {image && <Image src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(min-width: 50rem) 34rem, 92vw" />}
+    <li class:list={["card", { "with-image": image }]}>
+      {image && <Image src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(min-width: 50rem) 28rem, 92vw" />}
       <div>
         <h3>{title}</h3>
         <p>{summary}</p>

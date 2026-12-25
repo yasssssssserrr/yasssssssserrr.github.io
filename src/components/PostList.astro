@@ -1,25 +1,18 @@
 ---
 import type { CollectionEntry } from "astro:content";
-import { formatDate, slug } from "../data/posts";
+import { formatDate } from "../data/posts";
 
 interface Props {
   posts: CollectionEntry<"posts">[];
-  /** Side by side instead of one per row */
-  tiles?: boolean;
 }
-const { posts, tiles = false } = Astro.props;
+const { posts } = Astro.props;
 ---
-<ul class={tiles ? "post-tiles" : "post-list"}>
+<ul class="cards">
   {posts.map(({ id, data }) => (
-    <li class={`pad-${slug(data.category)}`}>
-      <div>
-        <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
-        <p>{data.description}</p>
-      </div>
-      <p class="meta">
-        <a href={`/categories/${slug(data.category)}/`}>{data.category}</a>
-        <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
-      </p>
+    <li class="card arrow">
+      <h3><a href={`/posts/${id}/`}>{data.title}</a></h3>
+      <p>{data.description}</p>
+      <p class="meta">{data.category} · <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time></p>
     </li>
   ))}
 </ul>

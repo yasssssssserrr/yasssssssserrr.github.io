@@ -13,7 +13,7 @@ const parts = [
   { text: "20220218040235", pad: "e", field: "effectiveDateTime", value: "2022-02-18T03:02:35Z" },
 ];
 ---
-<figure class="message">
+<figure class="message panel">
   <p class="obx">{parts.map(({ text, pad }) => (pad ? <mark class={`pad-${pad}`}>{text}</mark> : <span>{text}</span>))}</p>
   <dl>
     {parts.filter((part) => part.pad).map(({ pad, field, value }) => (
